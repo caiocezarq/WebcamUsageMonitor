@@ -1,0 +1,33 @@
+## Artefatos de build do .NET / Visual Studio
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+.vs/
+.vscode/
+
+## Publicação (dotnet publish)
+publish/
+*.pubxml.user
+
+## Arquivos gerados/estado local do aplicativo (não fazem parte do código-fonte)
+config.json
+history.json
+
+## Diversos
+*.tmp
+*.bak
+*.cache
+*.DotSettings.user
+
+## macOS / editores (caso alguém abra o repo em outra plataforma)
+.DS_Store
+Thumbs.db

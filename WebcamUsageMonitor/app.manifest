@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Manifesto da aplicação.
+  IMPORTANTE: solicitamos apenas o nível "asInvoker" (usuário padrão, sem UAC),
+  pois a chave de registro monitorada (HKCU\...\CapabilityAccessManager\ConsentStore)
+  é de escopo do usuário atual e não exige elevação. Rodar com privilégios de
+  administrador seria desnecessário e uma má prática de segurança.
+-->
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
+    <security>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+
+  <!-- Declaração de compatibilidade com versões do Windows (necessário para que
+       GetVersionEx / APIs de versão retornem corretamente o Windows 11). -->
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <!-- Windows 8.1 -->
+      <supportedOS Id="{1f676c76-80e1-4239-95bb-83d0f6d0da78}"/>
+      <!-- Windows 10 / 11 -->
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/>
+    </application>
+  </compatibility>
+
+  <!-- Observação: o DPI awareness é configurado via a propriedade de projeto
+       "ApplicationHighDpiMode" e por Application.SetHighDpiMode() em Program.cs.
+       Não duplicamos essa configuração aqui para evitar o aviso do compilador
+       WFAC010 (fontes de configuração de DPI conflitantes). -->
+</assembly>

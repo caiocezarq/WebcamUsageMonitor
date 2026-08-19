@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- .NET 8 com perfil "windows" habilita WinForms + projeção de APIs do Windows Runtime
+         (Windows.UI.Notifications, necessário para os Toasts nativos). -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <!-- Permite restaurar/compilar este projeto em agentes de CI que não são Windows
+         (o executável final só roda no Windows; isso apenas habilita a compilação). -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>WebcamUsageMonitor</RootNamespace>
+    <AssemblyName>WebcamUsageMonitor</AssemblyName>
+
+    <!-- Aplicativo de bandeja: não exibir console/janela ao iniciar -->
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <ApplicationUseCompatibleTextRendering>false</ApplicationUseCompatibleTextRendering>
+
+    <!-- Metadados do executável -->
+    <Product>Webcam Usage Monitor</Product>
+    <Authors>Caio Cezar Queiroz</Authors>
+    <Company>Caio Cezar Queiroz</Company>
+    <Copyright>Copyright (c) 2026 Caio Cezar Queiroz</Copyright>
+    <Version>1.0.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Description>Utilitário de bandeja do sistema que monitora em tempo real o uso de webcam no Windows 11, similar ao LED físico de uma webcam.</Description>
+    <PackageProjectUrl>https://github.com/caiocezarq/WebcamUsageMonitor</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/caiocezarq/WebcamUsageMonitor</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+    <!-- Publicação como aplicativo único (single-file) -->
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <RuntimeIdentifiers>win-x64;win-x86;win-arm64</RuntimeIdentifiers>
+
+    <!-- O app não precisa de privilégios elevados: a chave de consentimento de
+         câmera fica em HKEY_CURRENT_USER, acessível por qualquer usuário padrão. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <!--
+    Observação sobre dependências de notificação (Toast):
+    Como o TargetFramework é "net8.0-windows10.0.19041.0", o próprio SDK do .NET já
+    referencia automaticamente os metadados do Windows Runtime (Windows.winmd) para
+    essa versão do contrato do SDK. Isso significa que o namespace
+    "Windows.UI.Notifications" (usado em NotificationService.cs) está disponível
+    SEM necessidade de qualquer pacote NuGet adicional (nem CommunityToolkit, nem
+    Microsoft.Windows.CsWinRT). Caso a IDE não resolva o namespace, confirme que a
+    TargetFramework do .csproj corresponde exatamente à instalada no Windows SDK
+    (Configurações > Apps > Ferramentas de desenvolvedor, ou via
+    "Get-WindowsSDKVersion" / Visual Studio Installer > Componentes individuais).
+  -->
+
+</Project>
